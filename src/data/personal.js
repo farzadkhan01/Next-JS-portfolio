@@ -74,12 +74,13 @@ export const contact = {
   ctaLabel: "Start a Conversation",
 
   // Owner-supplied (2026-11-17).
+  // email: "devbyfarzad.khan@gmail.com",
   email: "devbyfarzad.khan@gmail.com",
 
   // Phone and WhatsApp stay EMPTY until the owner supplies a real number —
   // the number provided so far was an all-zero placeholder and must not be
   // published. Use international format with country code, e.g. "+923001234567".
   // Each option renders (with its own icon and tel:/wa.me link) only when filled.
-  phone: "",
-  whatsapp: "",
+  phone: "+923158412564",
+  whatsapp: "+923158412564",
 };

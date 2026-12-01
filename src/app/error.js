@@ -11,7 +11,9 @@ export default function Error({ reset }) {
   return (
     <Container className="flex flex-col items-start gap-6 py-section">
       <p className="text-caption text-muted uppercase">Something went wrong</p>
-      <h1 className="text-h1 text-balance">This page couldn&apos;t be loaded.</h1>
+      <h1 className="text-h1 text-balance">
+        This page couldn&apos;t be loaded.
+      </h1>
       <p className="max-w-md text-body-lg text-muted">
         Please try again. If the problem continues, return to the homepage.
       </p>
@@ -19,9 +21,9 @@ export default function Error({ reset }) {
         <Button onClick={() => reset()} icon={RotateCcw} iconPosition="start">
           Try again
         </Button>
-        <Button href="/" variant="secondary">
+        <a href="/" variant="secondary">
           Back to homepage
-        </Button>
+        </a>
       </div>
     </Container>
   );
