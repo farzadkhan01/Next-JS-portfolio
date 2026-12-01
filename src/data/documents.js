@@ -9,4 +9,13 @@
 // - "Download CV" — "Explore my professional background, technical skills, and experience."
 // - "Experience Certificate" — "View my professional employment documentation."
 
-export const documents = [];
+export const documents = [
+  {
+    id: 1,
+    label: "Download Resume",
+    description:
+      "Explore my professional background, technical skills, and experience.",
+    href: "/documents/Farzad CV.pdf",
+    fileType: "PDF",
+  },
+];

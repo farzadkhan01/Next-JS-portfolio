@@ -55,7 +55,7 @@ If a technical decision needs to change, update this document rather than introd
 
 | Package                          | Version |
 | -------------------------------- | ------- |
-| next / eslint-config-next        | 16.4.2  |
+| next / eslint-config-next        | 16.4.6  |
 | react / react-dom                | 19.2.8  |
 | tailwindcss / @tailwindcss/postcss | 4.x   |
 | eslint                           | 9.x     |

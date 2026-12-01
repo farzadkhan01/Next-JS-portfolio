@@ -77,10 +77,10 @@ export const contact = {
   // email: "devbyfarzad.khan@gmail.com",
   email: "devbyfarzad.khan@gmail.com",
 
-  // Phone and WhatsApp stay EMPTY until the owner supplies a real number —
-  // the number provided so far was an all-zero placeholder and must not be
-  // published. Use international format with country code, e.g. "+923001234567".
-  // Each option renders (with its own icon and tel:/wa.me link) only when filled.
+  // Phone and WhatsApp — owner-supplied (added by the owner in commit e5d964e).
+  // International format with country code. The Contact section builds
+  // tel:+<digits> and https://wa.me/<digits> from these; an empty string hides
+  // that option. Never publish a placeholder number.
   phone: "+923158412564",
   whatsapp: "+923158412564",
 };

@@ -4,8 +4,28 @@
 // footer, structured data). `icon` maps to src/components/ui/BrandIcon.jsx.
 
 export const socialLinks = [
-  { id: "github", label: "GitHub", icon: "github", url: "https://github.com/farzadkhan01" },
-  { id: "linkedin", label: "LinkedIn", icon: "linkedin", url: "" }, // pending — not yet supplied
-  { id: "facebook", label: "Facebook", icon: "facebook", url: "https://www.facebook.com/rehan.tabassum.39" },
-  { id: "instagram", label: "Instagram", icon: "instagram", url: "https://www.instagram.com/its_farzadkhanx/" },
+  {
+    id: "github",
+    label: "GitHub",
+    icon: "github",
+    url: "https://github.com/farzadkhan01",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    icon: "linkedin",
+    url: "www.linkedin.com/in/farzad-khan-70a892408",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    icon: "facebook",
+    url: "https://www.facebook.com/rehan.tabassum.39",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    icon: "instagram",
+    url: "https://www.instagram.com/its_farzadkhanx/",
+  },
 ];

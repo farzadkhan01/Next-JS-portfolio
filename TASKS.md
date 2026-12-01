@@ -195,7 +195,7 @@ Establish a clean, scalable, and production-ready application foundation.
 - Local Git repository initialized; no remote. Project stays local-only.
 - Theme: light by default; system preference is not auto-applied. Custom lightweight provider with an inline no-flash script (no `next-themes`).
 - Prettier: not used.
-- Known issue: 7 moderate `npm audit` advisories in dev-only lint tooling (minimatch via typescript-eslint, pulled in by `eslint-config-next` 16.4.2). Not shipped to the browser; `npm audit fix` cannot resolve without a breaking change. Re-check when `eslint-config-next` updates.
+- Dependency audit (updated 2026-12-01): `npm audit` reports **0 vulnerabilities** (production and dev). The Next.js advisories were fixed by upgrading to 16.4.6; the 8 dev-only lint-tooling advisories (7 moderate — minimatch via typescript-eslint — and 1 critical — cross-spawn, Windows batch-file command injection) were fixed with an owner-approved `npm audit fix`: lockfile-only, transitive updates (cross-spawn 7.0.6 → 7.1.2, minimatch 10.2.6 → 11.0.10, typescript-eslint 8.72.2 → 8.74.0, ignore, brace-expansion; +1 helper package). `package.json` unchanged by it. Lint and a clean build pass; all routes return the expected status.
 
 ---
 
@@ -830,6 +830,34 @@ _Owner-requested content update within Phase 7 — not a new phase. Local only: 
 **QA re-run (Chrome 157 + Edge 157, local production server):** identical results in both browsers — routes 27/27 correct (5 case studies 200, 5 old/additional slugs 404); responsive 112/112 rows (7 pages × 8 widths × 2 themes) with 0 overflow, clipping or overlap; 0 failed images or failed requests after a full scroll at 375 and 1440 px; theme toggle and persistence correct; 37/37 reveals complete; prev/next and related links correct on all 5 case studies; deep links and back link land at the header offset; axe 0 violations in 28 audits per browser, one h1 and no skipped heading levels; reduced motion fully static; console errors only from the intentional 404 probes. `npm run lint` and `npm run build` pass.
 
 **Tour De Swat dashboard inspection (2026-11-16, owner-requested).** The owner signed in to the live dashboard in the in-app browser (credentials were never entered or stored by the assistant). Inspected 7 pages — Dashboard, Trips & Guests, Expenses (direct + indirect overhead tabs), Investments (partnerships + transaction ledger tabs), Settings (fleet, circuits & routes, overhead categories, team & access), global search, and the printable invoice — plus the trip detail drawer, the New Trip form and the Quick Action hub (opened only; nothing was submitted, edited or deleted). Captured 12 views; published 10 to `public/images/projects/tour-de-swat/` (8 desktop 1440×900, stitched from 2× magnified quarters for sharp text; 2 mobile 585×1266). Excluded: the New Trip form (duplicate of the Quick Action booking form), Team & Access (signed-in account and password form) and the print invoice (company and guest contact details). All guest, partner and account names, emails and phone numbers are blurred. The case study now uses the dashboard screenshot as its cover, a confirmed feature list, an overview and a 9-image gallery; `ProjectGallery` shows portrait screenshots at phone width. The "no screenshot" dev placeholder was removed. Lint and build pass; the case study and homepage card were checked at 1440 (light) and 375 (dark): 0 failed images or requests, 0 console errors, no overflow.
+
+## Link Audit (2026-12-01)
+
+_Owner-requested audit within Phase 7. Local only — nothing deployed, uploaded, pushed or committed._
+
+**Method:** a click-based audit script driving headless Chrome 157 over the DevTools protocol against the local production server (`npm run start`, port 3100). On all 7 routes (home, 5 case studies, 404) at 1440 px and 375 px, every visible link and button was scrolled into view, hit-tested for overlays, and clicked with real mouse input; the outcome was recorded (destination URL, section position under the header, new-tab URL, whether the app prevented the default action). Plus: 12 mobile-menu flows, a Tab-order pass (accessible name + visible focus ring per stop), an HTML scan of the build, and HTTP checks of every external destination.
+
+**Totals:** 386 interactive elements inventoried (337 visible across both viewports), 26 unique destinations, 316 real click tests — 119 section anchors, 83 page routes, 94 external links, 18 `mailto:`, 2 `tel:` — **all passing** on the final run. Mobile menu 12/12 (navigates and closes). Keyboard: 120 Tab stops on 4 page/viewport combinations, 0 unnamed, 0 without a focus ring. 0 console errors; the only failed request is the intentional `/projects/does-not-exist` 404. 0 `href="#"`, empty or `javascript:` hrefs, 0 nested interactive elements, 0 pointer-cursor elements without an action.
+
+**Contact & social (verified destinations):**
+- Email: `mailto:devbyfarzad.khan@gmail.com` (9 links) — the app never prevents the default action, so the browser's mail-client hand-off proceeds. The test environment cannot confirm that an external mail app opened.
+- Phone: `tel:+923158412564`; WhatsApp: `https://wa.me/923158412564` (new tab → `api.whatsapp.com/send/?phone=923158412564`). The number was added by the owner in commit e5d964e; it is not the all-zero placeholder.
+- GitHub, Facebook, Instagram open the exact owner URLs in a new tab (`rel="noopener noreferrer"`, labelled "… (opens in a new tab)"). LinkedIn stays hidden (no URL supplied).
+- Downloads: none rendered — `src/data/documents.js` is empty (CV and certificate not supplied), so no download buttons exist.
+
+**Projects:** all 7 live URLs return 200 and open in a new tab at the configured address (Tour De Swat redirects to its `/login` page, as labelled). All 5 case-study routes render; card, previous/next and related links reach the right case study; "All projects" returns to `/#projects` with the section top at the header offset (96 px).
+
+**External HTTP checks:** 9/11 return 200 directly; Instagram redirects automated requests to its login page; Facebook answers automated `curl` with 400 (bot blocking) but opened the correct profile URL in the browser test — treated as not verifiable by script, not broken.
+
+**Issues fixed:**
+- `src/app/error.js`: "Back to homepage" had been changed to a plain `<a href="/" variant="secondary">` — unstyled (`variant` is not an anchor attribute) and an ESLint error (`@next/next/no-html-link-for-pages`). Restored to `<Button href="/" variant="secondary">`.
+- `src/data/personal.js`: the comment above phone/WhatsApp still said they must stay empty; updated to describe the owner-supplied number.
+
+**Test-harness issues (not site bugs):** clicking during a scroll-reveal animation hit the element's old position (elements rise ~24 px while revealing) — the harness now waits for reveals; headless Chrome stalls input after a real `mailto:`/`tel:` OS hand-off — the harness records the app's behaviour, then stops only that hand-off; links from case studies to `/#section` are full page loads, which reset the in-page click counter (all 88 landed correctly).
+
+**Build note:** `next build` stopped once with a Next.js security notice before succeeding on retry; `npm audit` confirmed 7 moderate advisories for next 16.0.0–16.4.4. **Resolved (owner-approved, 2026-12-01):** `next` and `eslint-config-next` upgraded 16.4.2 → 16.4.6 (exact pins). `npm audit --omit=dev` now reports 0 advisories; the build runs clean on the first attempt with no notice. Regression after the upgrade (local production server, headless Chrome 158): lint and clean build pass; link audit 316/316 clicks, mobile menu 12/12, keyboard 120 stops all named with focus rings; routes 16/16 correct; responsive 84/84 (7 pages × 6 widths 320–1920 × 2 themes) with no overflow, broken images or unrevealed content; axe 14 audits, 0 violations; reduced motion fully static; 0 console errors.
+
+**Lint & build:** `npm run lint` passes; clean `npm run build` (`.next` deleted) passes.
 
 ---
 

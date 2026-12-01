@@ -61,10 +61,10 @@ export default function AboutSection() {
         </BentoCard>
       </BentoGrid>
 
-      <DevPlaceholder title="Biography pending review" className="mt-6">
+      {/* <DevPlaceholder title="Biography pending review" className="mt-6">
         The biography is the suggested copy from CONTENT.md and needs owner review. The “20+ projects”
         statistic is omitted until verified. Availability status is hidden until confirmed.
-      </DevPlaceholder>
+      </DevPlaceholder> */}
     </Section>
   );
 }

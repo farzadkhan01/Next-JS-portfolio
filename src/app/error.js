@@ -21,9 +21,9 @@ export default function Error({ reset }) {
         <Button onClick={() => reset()} icon={RotateCcw} iconPosition="start">
           Try again
         </Button>
-        <a href="/" variant="secondary">
+        <Button href="/" variant="secondary">
           Back to homepage
-        </a>
+        </Button>
       </div>
     </Container>
   );

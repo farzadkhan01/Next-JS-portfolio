@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Mail, Phone, UserRound } from "lucide-react";
 
 import BrandIcon from "@/components/ui/BrandIcon";
 import Button from "@/components/ui/Button";
@@ -67,9 +67,9 @@ export default function ContactSection() {
                 {contact.headline}
               </h2>
               <p className="mt-6 max-w-xl text-body-lg text-pretty text-muted">{contact.description}</p>
-              {contact.email && (
+              {contact.whatsapp && (
                 <div className="mt-10">
-                  <Button href={`mailto:${contact.email}`} size="lg" icon={Mail} iconPosition="start">
+                  <Button href={`https://wa.me/${contact.whatsapp}`} size="lg" icon={UserRound} iconPosition="start">
                     {contact.ctaLabel}
                   </Button>
                 </div>
