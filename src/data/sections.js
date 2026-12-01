@@ -20,6 +20,8 @@ export const sections = {
     title: "Work I've built",
     additionalTitle: "Additional Projects",
     additionalDescription: "Smaller websites and an academic project, shown for range.",
+    personalTitle: "Personal & Experimental Work",
+    personalDescription: "Personal projects from my own development journey, including where this portfolio started.",
   },
   experience: {
     id: "experience",

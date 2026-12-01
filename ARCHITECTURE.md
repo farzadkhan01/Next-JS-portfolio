@@ -419,6 +419,12 @@ export const projects = [
 ];
 ```
 
+`showcase` groups render in homepage order main → additional → personal.
+Main and personal projects get `/projects/[slug]` pages; previous/next links
+stay within one showcase and "More projects" only suggests main projects.
+Personal projects render with `PersonalProjectCard` and may define `purpose`
+and `journey` (`ProjectJourney`, compact on the card, full in the case study).
+
 Every entry is spread over `emptyCaseStudy`, so missing fields are always
 present and empty. `src/lib/projects.js` exposes `getFeaturedProjects()`
 (main), `getAdditionalProjects()` and `getCaseStudyProjects()`; components

@@ -290,6 +290,26 @@ Content rules for these projects:
 
 Hide either one by setting `visible: false`.
 
+### Personal & Experimental Work (after Additional Projects)
+
+| Project | Category | Label | Live URL |
+| ------- | -------- | ----- | -------- |
+| Previous Personal Portfolio | Personal Project / Portfolio Evolution | Personal project | https://farzadsportfolio.netlify.app/ |
+
+- Understated card with a quiet "previous → current" stack strip, a short case
+  study at `/projects/previous-portfolio` (overview, purpose, features, stack,
+  screenshots, development journey), and a "View Previous Portfolio" link.
+- Facts verified against the live site and its local source
+  (`D:\Projects\006 Farzad-Portfolio`, read-only): five static pages,
+  Bootstrap 5.3, per-page and media-query stylesheets, vanilla JavaScript.
+- The journey comparison lists only technologies confirmed in each project
+  (current: Next.js, React, Tailwind CSS, GSAP, Motion) and describes changes
+  in approach without judging the earlier site.
+- Screenshots (hero, services, two mobile views) deliberately exclude the old
+  site's experience/education dates (they conflict with the approved
+  experience entry), its "Expert" skill ratings, its project imagery and its
+  contact details.
+
 ### Retired Projects
 
 TutorHub, The Wild Oasis and Nationwide Financial were removed from the active
@@ -541,7 +561,7 @@ A method appears only when its value is set.
 | GitHub    | Published | https://github.com/farzadkhan01 |
 | Facebook  | Published | https://www.facebook.com/rehan.tabassum.39 |
 | Instagram | Published | https://www.instagram.com/its_farzadkhanx/ |
-| LinkedIn  | Hidden    | URL not yet provided |
+| LinkedIn  | Published | https://www.linkedin.com/in/farzad-khan-70a892408 (owner-supplied) |
 
 ## Optional Contact Form
 

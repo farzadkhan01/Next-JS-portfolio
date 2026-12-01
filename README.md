@@ -226,6 +226,7 @@ To add or edit a project:
 7. Choose where it appears:
    - `showcase: "main"` — Selected Projects, with a case-study page at `/projects/<slug>`.
    - `showcase: "additional"` — the secondary "Additional Projects" cards (no case study).
+   - `showcase: "personal"` — "Personal & Experimental Work": an understated card plus a short case study. Personal projects never appear in the main projects' previous/next or related links. Optional fields: `purpose` (Purpose chapter) and `journey` (a then → now comparison shown on the card and as a "Development journey" chapter).
    - `order` sorts within each group; `visible: false` hides the project everywhere (its route returns 404).
    - `label` adds a badge such as "Concept project" or "Academic project".
 8. Run `npm run dev` and check the homepage and `/projects/<slug>`. In development, a dashed "Dev placeholder" box lists any content still missing (it never appears in production builds).
@@ -424,7 +425,7 @@ Nothing has been deployed. The project is local-only by the owner's decision. Wh
 
 - [x] Contact email (`devbyfarzad.khan@gmail.com`), GitHub, Facebook and Instagram are set.
 - [ ] **(you)** Real phone/WhatsApp number → `src/data/personal.js` › `contact.phone` / `contact.whatsapp` (optional; hidden while empty).
-- [ ] **(you)** LinkedIn URL → `src/data/social-links.js` (optional; hidden while empty).
+- [x] LinkedIn URL is set in `src/data/social-links.js`.
 - [x] Experience (CreaTech IT Solutions, Frontend Developer, 3+ years) and education are set.
 - [ ] **(you)** Optional: employment dates, responsibilities, and the BS IT institution → `src/data/experience.js`.
 - [ ] **(you)** Approve or edit the About biography (`src/data/personal.js` › `about`) and decide on the "20+ projects" statistic.

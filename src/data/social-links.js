@@ -14,7 +14,7 @@ export const socialLinks = [
     id: "linkedin",
     label: "LinkedIn",
     icon: "linkedin",
-    url: "www.linkedin.com/in/farzad-khan-70a892408",
+    url: "https://www.linkedin.com/in/farzad-khan-70a892408",
   },
   {
     id: "facebook",

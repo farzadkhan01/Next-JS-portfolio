@@ -37,7 +37,9 @@ export default function CaseStudyHero({ project, index }) {
         {/* Above-the-fold entrance runs in CSS (see HeroSection) — no JS wait. */}
         <p className="enter mt-10 flex items-center gap-3 text-caption text-muted uppercase sm:mt-14">
           <span aria-hidden="true" className="h-px w-6 bg-accent" />
-          Case study {String(index + 1).padStart(2, "0")}
+          {project.showcase === "personal"
+            ? "Personal & experimental work"
+            : `Case study ${String(index + 1).padStart(2, "0")}`}
         </p>
         <h1
           id="case-study-title"

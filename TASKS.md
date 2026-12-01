@@ -859,6 +859,24 @@ _Owner-requested audit within Phase 7. Local only — nothing deployed, uploaded
 
 **Lint & build:** `npm run lint` passes; clean `npm run build` (`.next` deleted) passes.
 
+## Previous Portfolio — Personal & Experimental Work (2026-12-01)
+
+_Owner-requested content addition within Phase 7. Local only — nothing deployed, uploaded, pushed or committed._
+
+**Added:** "Previous Personal Portfolio" (https://farzadsportfolio.netlify.app/) as `showcase: "personal"` in `src/data/projects.js`, shown in a new **Personal & Experimental Work** block after Additional Projects. The five main projects are unchanged (same entries, order, previous/next and related links — verified on Cali and World CoMedia).
+
+**Verified facts:** the live site matches the local source (`D:\Projects\006 Farzad-Portfolio`, read only, nothing modified): five static pages, Bootstrap 5.3.8 (CDN), per-page and media-query stylesheets (375–1400 px), vanilla JavaScript (menu toggle, project-image hover previews, sticky navbar), Remix Icon and Poppins. No dark theme or reduced-motion handling, so neither is claimed.
+
+**Screenshots (genuine, from the live site):** `public/images/projects/previous-portfolio/` — `hero.webp`, `services.webp` (1440×900), `mobile-hero.webp`, `mobile-services.webp` (585×1266). Excluded on purpose: the Experience/Education block (its dates and "Senior Frontend Developer" title conflict with the approved experience entry), the tech-stack cards ("Expert" ratings), the projects grid (third-party campaign imagery and a duplicated description) and the contact section.
+
+**Implementation:** new `PersonalProjectCard` (understated flat card, "Personal project" badge, "Read case study" + "View Previous Portfolio") and `ProjectJourney` (compact then → now stack strip on the card; full two-column "Development journey" chapter in the case study). New optional data fields `purpose` and `journey`. `/projects/previous-portfolio` reuses the case-study template: overview, purpose, features, stack, screenshots, development journey; its header reads "Personal & experimental work" instead of a case-study number; no previous/next links; "More projects" suggests main projects only. The empty divider shown when a case study has no previous/next links is no longer rendered.
+
+**Also fixed:**
+- `src/data/social-links.js`: the owner-added LinkedIn URL (commit 04ab46a) had no protocol (`www.linkedin.com/…`), so it resolved to a local 404 and did not open in a new tab. Now `https://www.linkedin.com/in/farzad-khan-70a892408` (same destination).
+- `BrandIcon` LinkedIn monogram now uses shapes instead of SVG `<text>` — fixes axe `label-content-name-mismatch` on the new LinkedIn icon link.
+
+**Verification:** `npm run lint` and a clean `npm run build` (22 static pages) pass. Headless Chrome 158 on the local production server: homepage placement and order correct at 375/768/1440 in light and dark; card image loads, links correct (`/projects/previous-portfolio`; external link `target="_blank" rel="noopener noreferrer"`, accessible name "View Previous Portfolio for Previous Personal Portfolio (opens in a new tab)"); case study renders 6 chapters, 3 gallery images, 0 broken images, no overflow; routes 17/17; responsive 96/96 (8 pages × 6 widths × 2 themes); axe 0 violations after the icon fix; reduced motion static; 0 console errors. The sitemap stays empty until a production domain is configured (by design) and will include the new route automatically.
+
 ---
 
 # 3. Optional Future Improvements

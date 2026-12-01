@@ -1,14 +1,16 @@
 import AdditionalProjectCard from "@/components/projects/AdditionalProjectCard";
+import PersonalProjectCard from "@/components/projects/PersonalProjectCard";
 import ProjectCard from "@/components/projects/ProjectCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { sections } from "@/data/sections";
-import { getAdditionalProjects, getFeaturedProjects } from "@/lib/projects";
+import { getAdditionalProjects, getFeaturedProjects, getPersonalProjects } from "@/lib/projects";
 
 export default function ProjectsSection() {
   const { id, eyebrow, title } = sections.projects;
   const [lead, ...rest] = getFeaturedProjects();
   const additional = getAdditionalProjects();
+  const personal = getPersonalProjects();
 
   if (!lead) return null;
 
@@ -38,6 +40,22 @@ export default function ProjectsSection() {
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {additional.map((project) => (
               <AdditionalProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {personal.length > 0 && (
+        <div className="mt-16 border-t border-border pt-12 lg:mt-20">
+          <h3 data-reveal className="text-h4">
+            {sections.projects.personalTitle}
+          </h3>
+          <p data-reveal className="mt-2 max-w-prose text-small text-muted">
+            {sections.projects.personalDescription}
+          </p>
+          <div className="mt-8 flex flex-col gap-4">
+            {personal.map((project) => (
+              <PersonalProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </div>

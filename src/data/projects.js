@@ -16,17 +16,21 @@
 // ─ Visibility & placement
 //   visible     false hides the project everywhere (cards, routes, sitemap).
 //   showcase    "main" → Selected Projects (case study) | "additional" →
-//               Additional Projects (secondary cards, no case study).
+//               Additional Projects (secondary cards, no case study) |
+//               "personal" → Personal & Experimental Work (understated
+//               card + a short case study; never mixed into the main
+//               projects' previous/next or related links).
 //   order       Display order within its showcase group.
 // ─ Summary
 //   slug, title, category, label (e.g. "Concept project", "Academic project"),
 //   shortDescription, technologies[], thumbnail { src, alt }, liveUrl,
 //   repositoryUrl, highlights[] (shown on the lead homepage card)
-// ─ Case study (/projects/[slug], main showcase only)
-//   overview, problem, solution, role, contributions[], features[],
+// ─ Case study (/projects/[slug], main and personal showcases)
+//   overview, purpose, problem, solution, role, contributions[], features[],
 //   decisions[], challenges[], learnings[], scopeNotes[], status,
 //   gallery[] { src, alt, width, height, caption? } — real screenshots only,
-//   devNotes[] (development only)
+//   journey { intro, then { title, stack[], points[] }, now { … } } —
+//   optional "Development journey" comparison, devNotes[] (development only)
 //
 // Do not add claims about the owner's exact role, business outcomes, users, or
 // results unless the owner confirms them.
@@ -34,6 +38,8 @@
 const emptyCaseStudy = {
   label: "",
   overview: "",
+  purpose: "",
+  journey: null,
   problem: "",
   solution: "",
   role: "",
@@ -263,6 +269,75 @@ export const projects = [
     visible: true,
     showcase: "additional",
     order: 2,
+  },
+
+  // ──────────────────────────────────────────── Personal & experimental work
+  // Verified against the live site and its local source
+  // (D:\Projects\006 Farzad-Portfolio, read-only): 5 static HTML pages,
+  // Bootstrap 5.3 (CDN), per-page stylesheets plus separate media-query
+  // stylesheets, vanilla JavaScript for the menu toggle, project-image hover
+  // previews and a sticky navbar on scroll. Screenshots avoid its experience
+  // dates, "Expert" skill ratings, project imagery and contact details.
+  {
+    ...emptyCaseStudy,
+    slug: "previous-portfolio",
+    title: "Previous Personal Portfolio",
+    category: "Personal Project / Portfolio Evolution",
+    label: "Personal project",
+    shortDescription:
+      "An earlier version of my personal developer portfolio, built with HTML, CSS, JavaScript, and Bootstrap. It marks an earlier stage of my frontend journey and the foundation of my experience building responsive web interfaces.",
+    overview:
+      "My earlier personal portfolio is a five-page static website — Home, About, Services, Projects, and Contact — built with HTML, CSS, JavaScript, and Bootstrap 5. It introduced me, my services, and my work, with a hero section, service cards, a skills overview, and a project gallery.",
+    purpose:
+      "A personal website to introduce myself as a frontend developer, present the services I offered, show my work, and give visitors a straightforward way to get in touch.",
+    features: [
+      "Five static pages: Home, About, Services, Projects, and Contact",
+      "Responsive layouts built on the Bootstrap 5 grid, with dedicated stylesheets for each page and for screen sizes from 375 px to 1400 px",
+      "Vanilla JavaScript for the mobile menu, project-image hover previews, and a navigation bar that stays fixed on scroll",
+      "Remix Icon icons and the Poppins typeface",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    journey: {
+      intro:
+        "This site was my first personal portfolio. The current one keeps the same goal — introducing my work clearly — but reflects how my approach to frontend development has changed since then.",
+      then: {
+        title: "Previous portfolio",
+        stack: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+        points: [
+          "Static pages, with content written directly in the HTML",
+          "Per-page stylesheets and separate media-query files",
+          "Bootstrap components and grid for layout",
+          "Vanilla JavaScript for interface behaviour",
+        ],
+      },
+      now: {
+        title: "Current portfolio",
+        stack: ["Next.js", "React", "Tailwind CSS", "GSAP", "Motion"],
+        points: [
+          "Reusable React components, with content kept in data files",
+          "A token-based design system with light and dark themes",
+          "Responsive layouts recomposed for each screen size",
+          "Scroll and interface animation that respects reduced-motion settings",
+          "Accessibility built in and checked with automated audits",
+        ],
+      },
+    },
+    thumbnail: {
+      src: "/images/projects/previous-portfolio/hero.webp",
+      alt: "Previous portfolio homepage: a portrait card beside the headline “I'm Farzad Khan, a front-end web developer building high-performance interfaces with pixel-perfect precision”",
+    },
+    // The homepage hero is the cover (thumbnail), so the gallery starts with
+    // the services section, followed by the two mobile views as a pair.
+    gallery: [
+      shot("previous-portfolio", "services", "Previous portfolio “Specialized Expertise” section with three service cards: Frontend Development, UI/UX Engineering and Scalable Solutions", "Services section."),
+      { src: "/images/projects/previous-portfolio/mobile-hero.webp", alt: "Previous portfolio on a phone: the portrait card stacked above the headline", caption: "Mobile hero.", width: 585, height: 1266 },
+      { src: "/images/projects/previous-portfolio/mobile-services.webp", alt: "Previous portfolio services on a phone, with service cards stacked in one column", caption: "Mobile services.", width: 585, height: 1266 },
+    ],
+    liveUrl: "https://farzadsportfolio.netlify.app/",
+    liveLabel: "View Previous Portfolio",
+    visible: true,
+    showcase: "personal",
+    order: 1,
   },
 
   // ─────────────────────────────── Previous candidates (hidden, kept for reference)

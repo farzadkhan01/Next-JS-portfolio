@@ -5,6 +5,7 @@ import CaseStudyHero from "@/components/projects/CaseStudyHero";
 import CaseStudySection from "@/components/projects/CaseStudySection";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectGallery from "@/components/projects/ProjectGallery";
+import ProjectJourney from "@/components/projects/ProjectJourney";
 import ProjectNavigation from "@/components/projects/ProjectNavigation";
 import Container from "@/components/ui/Container";
 import DevPlaceholder from "@/components/ui/DevPlaceholder";
@@ -72,6 +73,11 @@ function getChapters(project) {
       id: "overview",
       title: "Overview",
       content: <Paragraph>{project.overview}</Paragraph>,
+    },
+    project.purpose && {
+      id: "purpose",
+      title: "Purpose",
+      content: <Paragraph>{project.purpose}</Paragraph>,
     },
     (project.problem || project.solution) && {
       id: "problem-solution",
@@ -146,6 +152,11 @@ function getChapters(project) {
       title: "Screenshots",
       staggered: true,
       content: <ProjectGallery images={gallery} />,
+    },
+    project.journey && {
+      id: "journey",
+      title: "Development journey",
+      content: <ProjectJourney journey={project.journey} variant="full" />,
     },
     (project.challenges.length > 0 || project.learnings.length > 0) && {
       id: "challenges",
@@ -222,9 +233,11 @@ export default async function CaseStudyPage({ params }) {
           </DevPlaceholder>
         )}
 
-        <div className="border-t border-border pt-12 pb-4 sm:pt-16">
-          <ProjectNavigation previous={previous} next={next} />
-        </div>
+        {(previous || next) && (
+          <div className="border-t border-border pt-12 pb-4 sm:pt-16">
+            <ProjectNavigation previous={previous} next={next} />
+          </div>
+        )}
       </Container>
 
       {related.length > 0 && (

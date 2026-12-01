@@ -16,8 +16,14 @@ export default function BrandIcon({ name, className }) {
   if (name === "linkedin") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className}>
+        {/* "in" monogram drawn as shapes, not <text>, so the link has no
+            stray text content (axe: label-content-name-mismatch). */}
         <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="currentColor" />
-        <text x="12" y="16.6" textAnchor="middle" fontSize="12" fontWeight="700" fontFamily="Arial, sans-serif" fill="var(--background)">in</text>
+        <g fill="var(--background)">
+          <rect x="6" y="10" width="2.6" height="7.6" rx="0.4" />
+          <circle cx="7.3" cy="7.1" r="1.55" />
+          <path d="M10.6 10h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.2 1.3 3.2 3.6v4.2h-2.6v-3.8c0-1.1-.5-1.7-1.4-1.7-1 0-1.7.7-1.7 1.8v3.7h-2.6z" />
+        </g>
       </svg>
     );
   }
