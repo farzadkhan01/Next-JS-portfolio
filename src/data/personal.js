@@ -11,7 +11,8 @@ export const personal = {
   // Optional site-wide notice shown under the hero eyebrow. Set to "" to hide
   // it — nothing renders when empty. Avoid relative times ("today", "by 8 PM"):
   // the site is pre-rendered, so the text does not change until the next build.
-  notice: "Portfolio update in progress — some sections are still being finalised.",
+  // notice:
+  //   "Portfolio update in progress — some sections are still being finalised.",
 
   positioning: "Frontend Engineer with Full-Stack JavaScript Capabilities",
   location: "Mingora, Khyber Pakhtunkhwa, Pakistan",

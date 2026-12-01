@@ -45,7 +45,7 @@ export default function HeroSection() {
           {personal.name} · {personal.title}
         </p>
 
-        {personal.notice && (
+        {/* {personal.notice && (
           <p
             className="enter mt-4 flex max-w-xl items-start gap-2.5 text-small text-pretty text-muted"
             style={{ "--enter-delay": "40ms" }}
@@ -56,7 +56,7 @@ export default function HeroSection() {
             />
             {personal.notice}
           </p>
-        )}
+        )} */}
 
         <h1
           id="hero-title"
