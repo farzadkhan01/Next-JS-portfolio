@@ -79,7 +79,7 @@ export default function ContactSection() {
             {(methods.length > 0 || profiles.length > 0) && (
               <div className="flex flex-col gap-8 lg:col-span-5 lg:justify-end">
                 {methods.length > 0 && (
-                  <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-background/60">
+                  <ul className="flex overflow-hidden flex-col divide-y divide-border rounded-2xl border border-border bg-background/60">
                     {methods.map((method) => (
                       <li key={method.id}>
                         <a
